@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    
+{% extends 'base.html' %}
+{% block title %}My Notes{% endblock %}
+{% block content %}
+<h3 class="mb-3">Your Notes</h3>
+{% if rows1 %}
+  <div class="row">
+    {% for note in rows1 %}
+      <div class="col-md-4 mb-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5>{{ note.title }}</h5>
+            <p>{{ note.content[:100] }}...</p>
+            <a href="/viewnotes/{{ note.id }}" class="btn btn-sm btn-primary">View</a>
+            <a href="/updatenote/{{ note.id }}" class="btn btn-sm btn-warning">Edit</a>
+            <form action="/deletenote/{{ note.id }}" method="POST" class="d-inline">
+              <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No notes found. <a href="/addnote">Add one</a>.</p>
+{% endif %}
+{% endblock %}
+
+</body>
+</html>

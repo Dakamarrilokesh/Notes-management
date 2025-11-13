@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+ 
+</head>
+<body>
+
+    {% extends 'base.html' %}
+{% block title %}Search Results{% endblock %}
+{% block content %}
+<h3 class="mb-3">Search Results</h3>
+{% if rows1 %}
+  <div class="list-group">
+    {% for note in rows1 %}
+      <a href="/viewnotes/{{ note.id }}" class="list-group-item list-group-item-action">
+        <h5>{{ note.title }}</h5>
+        <p>{{ note.content[:120] }}...</p>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No results found.</p>
+{% endif %}
+{% endblock %}
+
+</body>
+</html>

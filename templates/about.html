@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body> 
+<center>
+{% extends 'base.html' %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h3>About NotesApp</h3>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam id, delectus blanditiis ipsum est dignissimos provident, natus animi vitae rerum ad quidem possimus facere, similique sequi repellat eum rem adipisci. <b>lokesh</b>.</p>
+{% endblock %}
+</center>
+
+</body>
+</html>

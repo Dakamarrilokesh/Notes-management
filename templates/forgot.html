@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    
+{% extends 'base.html' %}
+{% block title %}Forgot Password{% endblock %}
+{% block content %}
+<div class="col-md-6 mx-auto">
+  <h3 class="text-center mb-3">Forgot Password</h3>
+  <form action="/verify_email" method="POST">
+    <label>Email</label>
+    <input type="email" name="email" class="form-control mb-3" required>
+    <button type="submit" class="btn btn-primary w-100">Send Reset Link</button>
+  </form>
+</div>
+{% endblock %}
+</body>
+</html>
